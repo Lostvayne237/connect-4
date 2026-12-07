@@ -1,0 +1,49 @@
+// Generated from connect4.fsm.DELTA. Do not edit by hand.
+// Colors and double outlines are presentational. The edges are exactly δ.
+digraph Connect4FSM {
+  rankdir=TB;
+  labelloc="t";
+  label="Connect 4 control machine\nM = (Q, Σ, δ, q0, F)\nDashed edges are QUIT. Slate edges are RESTART.";
+  fontname="Helvetica";
+  nodesep=0.55;
+  ranksep=0.75;
+  node [fontname="Helvetica", shape=ellipse, style=filled];
+  edge [fontname="Helvetica", fontsize=10];
+  q0 [shape=none, label="q0", style=""];
+  q0 -> MENU;
+  MENU [fillcolor="#eef0f4"];
+  PLAYER1_TURN [fillcolor="#fde8eb"];
+  PLAYER2_TURN [fillcolor="#fff6d8"];
+  AI_THINKING [fillcolor="#f3e8ff"];
+  CHECK_RESULT [fillcolor="#e5f6fb"];
+  PLAYER1_WINS [peripheries=2, fillcolor="#e5f8ea"];
+  PLAYER2_WINS [peripheries=2, fillcolor="#e5f8ea"];
+  DRAW [peripheries=2, fillcolor="#eeeeee"];
+  { rank=same; PLAYER1_TURN; PLAYER2_TURN; AI_THINKING; }
+  { rank=same; PLAYER1_WINS; PLAYER2_WINS; DRAW; }
+  MENU -> PLAYER1_TURN [label="START_GAME\nSTART_AI_GAME"];
+  PLAYER1_TURN -> PLAYER1_TURN [label="DROP_PIECE\nMOVE_INVALID\nRESTART"];
+  PLAYER1_TURN -> CHECK_RESULT [label="MOVE_VALID"];
+  PLAYER1_TURN -> MENU [label="QUIT", constraint=false, style=dashed, color="#8a90a0", fontcolor="#8a90a0"];
+  PLAYER2_TURN -> PLAYER2_TURN [label="DROP_PIECE\nMOVE_INVALID"];
+  PLAYER2_TURN -> CHECK_RESULT [label="MOVE_VALID"];
+  PLAYER2_TURN -> PLAYER1_TURN [label="RESTART", constraint=false, color="#3d4d6a", fontcolor="#3d4d6a"];
+  PLAYER2_TURN -> MENU [label="QUIT", constraint=false, style=dashed, color="#8a90a0", fontcolor="#8a90a0"];
+  AI_THINKING -> AI_THINKING [label="DROP_PIECE\nMOVE_INVALID"];
+  AI_THINKING -> CHECK_RESULT [label="MOVE_VALID"];
+  AI_THINKING -> PLAYER1_TURN [label="RESTART", constraint=false, color="#3d4d6a", fontcolor="#3d4d6a"];
+  AI_THINKING -> MENU [label="QUIT", constraint=false, style=dashed, color="#8a90a0", fontcolor="#8a90a0"];
+  CHECK_RESULT -> PLAYER1_WINS [label="WIN_FOUND_P1"];
+  CHECK_RESULT -> PLAYER2_WINS [label="WIN_FOUND_P2"];
+  CHECK_RESULT -> DRAW [label="BOARD_FULL"];
+  CHECK_RESULT -> PLAYER1_TURN [label="NO_RESULT_P1\nRESTART"];
+  CHECK_RESULT -> PLAYER2_TURN [label="NO_RESULT_P2"];
+  CHECK_RESULT -> AI_THINKING [label="NO_RESULT_AI"];
+  CHECK_RESULT -> MENU [label="QUIT", constraint=false, style=dashed, color="#8a90a0", fontcolor="#8a90a0"];
+  PLAYER1_WINS -> PLAYER1_TURN [label="RESTART", constraint=false, color="#3d4d6a", fontcolor="#3d4d6a"];
+  PLAYER1_WINS -> MENU [label="QUIT", constraint=false, style=dashed, color="#8a90a0", fontcolor="#8a90a0"];
+  PLAYER2_WINS -> PLAYER1_TURN [label="RESTART", constraint=false, color="#3d4d6a", fontcolor="#3d4d6a"];
+  PLAYER2_WINS -> MENU [label="QUIT", constraint=false, style=dashed, color="#8a90a0", fontcolor="#8a90a0"];
+  DRAW -> PLAYER1_TURN [label="RESTART", constraint=false, color="#3d4d6a", fontcolor="#3d4d6a"];
+  DRAW -> MENU [label="QUIT", constraint=false, style=dashed, color="#8a90a0", fontcolor="#8a90a0"];
+}
