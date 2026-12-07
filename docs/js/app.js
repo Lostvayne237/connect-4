@@ -1,4 +1,4 @@
-import { Difficulty, chooseMove, difficultyCopy } from "./ai.js";
+import { Difficulty, chooseMove } from "./ai.js";
 import { COLS, PLAYER2, ROWS, canDrop, cloneBoard } from "./board.js";
 import { State, formatStep } from "./fsm.js";
 import {
@@ -26,7 +26,7 @@ const CHECK_HOLD_MS = 240;
 const THINK_MIN_MS = 350;
 
 const match = createMatch({ trace: true, strict: true });
-let difficulty = Difficulty.HARD;
+const difficulty = Difficulty.HARD;
 let showContext = false;
 let phase = "idle"; // idle | falling | checking | thinking
 let hoverCol = null;
@@ -50,7 +50,6 @@ const els = {
   phaseNote: document.getElementById("phase-note"),
   traceCaption: document.getElementById("trace-caption"),
   traceList: document.getElementById("trace-list"),
-  diffCopy: document.getElementById("diff-copy"),
   footNote: document.getElementById("foot-note"),
 };
 
@@ -216,13 +215,8 @@ function renderChrome() {
 
   els.moveCount.textContent = `${moveCount(match)} / 42 moves`;
   els.footNote.textContent = match.versusAi
-    ? "Human vs computer · FSM-driven"
+    ? "Human vs computer · Hard · FSM-driven"
     : "Two players · One device · FSM-driven";
-
-  els.diffCopy.textContent = difficultyCopy(difficulty);
-  for (const btn of document.querySelectorAll(".seg-btn")) {
-    btn.classList.toggle("is-on", btn.dataset.diff === difficulty);
-  }
 
   renderContext();
 }
@@ -349,13 +343,6 @@ document.getElementById("restart").addEventListener("click", onRestart);
 document.getElementById("menu").addEventListener("click", onMenu);
 els.contextToggle.addEventListener("click", toggleContext);
 document.addEventListener("keydown", onKey);
-
-for (const btn of document.querySelectorAll(".seg-btn")) {
-  btn.addEventListener("click", () => {
-    difficulty = btn.dataset.diff;
-    render();
-  });
-}
 
 buildBoard();
 render();
