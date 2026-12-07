@@ -95,9 +95,18 @@ kbd {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   font-size: 0.875rem;
   font-weight: 800;
   letter-spacing: 0.14em;
+  cursor: pointer;
+}
+
+.brand:hover {
+  opacity: 0.8;
 }
 
 .brand-mark {
@@ -116,17 +125,14 @@ kbd {
 }
 
 .dot.p1,
-.score.p1 .score-disc,
 .status-dot.p1,
 .mode-disc.p1 {
   background: var(--p1);
 }
 
 .dot.p2,
-.score.p2 .score:is(.p2) .score-disc,
 .status-dot.p2,
-.mode-disc.p2,
-.score.p2 .score-disc {
+.mode-disc.p2 {
   background: var(--p2);
 }
 
@@ -138,7 +144,6 @@ kbd {
   gap: 0.5rem;
 }
 
-.chip,
 .chip-btn {
   border: 1px solid var(--line-strong);
   border-radius: 999px;
@@ -324,8 +329,7 @@ kbd {
   font-size: 0.875rem;
 }
 
-.mode-disc,
-.score-disc {
+.mode-disc {
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 999px;
@@ -542,42 +546,6 @@ kbd {
   color: var(--muted);
   font-size: 0.875rem;
   line-height: 1.5;
-}
-
-.scores {
-  display: grid;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
-
-.score {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--ink);
-  border-radius: 0.75rem;
-}
-
-.score.p1 {
-  background: var(--p1);
-}
-
-.score.p2 {
-  background: var(--p2);
-}
-
-.score-name {
-  flex: 1;
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-.score-n {
-  font-family: var(--display);
-  font-size: 1.5rem;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
 }
 
 .context .mono-line,

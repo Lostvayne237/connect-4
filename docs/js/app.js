@@ -31,8 +31,6 @@ let showContext = false;
 let phase = "idle"; // idle | falling | checking | thinking
 let hoverCol = null;
 let aiToken = 0;
-let scores = [0, 0];
-let scoredForState = null;
 let timers = [];
 
 const els = {
@@ -40,7 +38,6 @@ const els = {
   statusText: document.getElementById("status-text"),
   statusDot: document.getElementById("status-dot"),
   moveCount: document.getElementById("move-count"),
-  modeChip: document.getElementById("mode-chip"),
   menuPanel: document.getElementById("menu-panel"),
   boardWrap: document.getElementById("board-wrap"),
   board: document.getElementById("board"),
@@ -54,10 +51,6 @@ const els = {
   traceCaption: document.getElementById("trace-caption"),
   traceList: document.getElementById("trace-list"),
   diffCopy: document.getElementById("diff-copy"),
-  scoreP1: document.getElementById("score-p1"),
-  scoreP2: document.getElementById("score-p2"),
-  scoreP1Name: document.getElementById("score-p1-name"),
-  scoreP2Name: document.getElementById("score-p2-name"),
   footNote: document.getElementById("foot-note"),
 };
 
@@ -156,23 +149,6 @@ function renderBoard({ animCol = null, animRow = null, animPlayer = null } = {})
   }
 }
 
-function updateScores() {
-  const state = getState(match);
-  if (state === State.PLAYER1_WINS && scoredForState !== state) {
-    scores[0] += 1;
-    scoredForState = state;
-  } else if (state === State.PLAYER2_WINS && scoredForState !== state) {
-    scores[1] += 1;
-    scoredForState = state;
-  } else if (![State.PLAYER1_WINS, State.PLAYER2_WINS].includes(state)) {
-    scoredForState = null;
-  }
-  els.scoreP1.textContent = String(scores[0]);
-  els.scoreP2.textContent = String(scores[1]);
-  els.scoreP1Name.textContent = "Red";
-  els.scoreP2Name.textContent = match.versusAi ? "Computer" : "Yellow";
-}
-
 function renderContext() {
   const state = getState(match);
   els.statePill.textContent = state;
@@ -239,11 +215,6 @@ function renderChrome() {
   }
 
   els.moveCount.textContent = `${moveCount(match)} / 42 moves`;
-  els.modeChip.textContent = match.versusAi
-    ? `VS COMPUTER · ${String(match.difficulty || difficulty).toUpperCase()}`
-    : inMenu
-      ? "LOCAL MULTIPLAYER"
-      : "LOCAL MULTIPLAYER";
   els.footNote.textContent = match.versusAi
     ? "Human vs computer · FSM-driven"
     : "Two players · One device · FSM-driven";
@@ -253,7 +224,6 @@ function renderChrome() {
     btn.classList.toggle("is-on", btn.dataset.diff === difficulty);
   }
 
-  updateScores();
   renderContext();
 }
 
@@ -350,7 +320,6 @@ function onRestart() {
   if (getState(match) === State.MENU) return;
   cancelMotion();
   restart(match);
-  scoredForState = null;
   render();
 }
 
@@ -358,8 +327,6 @@ function onMenu() {
   if (getState(match) === State.MENU) return;
   cancelMotion();
   backToMenu(match);
-  scores = [0, 0];
-  scoredForState = null;
   render();
 }
 
@@ -375,6 +342,7 @@ function onKey(event) {
   else if (event.key >= "1" && event.key <= "7") playColumn(Number(event.key) - 1);
 }
 
+document.getElementById("brand-home").addEventListener("click", onMenu);
 document.getElementById("start-pvp").addEventListener("click", onStartPvp);
 document.getElementById("start-ai").addEventListener("click", onStartAi);
 document.getElementById("restart").addEventListener("click", onRestart);
