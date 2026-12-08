@@ -91,20 +91,40 @@
 
             <section id="context-panel" class="side-card context is-hidden" hidden>
               <p class="context-kicker">CONTEXT</p>
-              <h2>State machine</h2>
-              <p class="mono-line">M = (Q, Σ, δ, q0, F)</p>
-              <p class="muted-line">q0 = MENU</p>
-              <p class="muted-line">F = PLAYER1_WINS, PLAYER2_WINS, DRAW</p>
+              <h2>DFA tuples</h2>
+              <p class="mono-line">FSM = { Q, q0, Σ, F, δ }</p>
+              <p class="muted-line">Q = {P1, P2, P1Wins, P2Wins, Draw, Dead}</p>
+              <p class="muted-line">q0 = P1</p>
+              <p class="muted-line">F = {P1Wins, P2Wins, Draw}</p>
+              <p class="muted-line">Σ = {m, i, t, w}</p>
+              <p class="sigma-key">m valid · i illegal · t full · w four-in-a-row</p>
 
               <p class="context-kicker spaced">CURRENT STATE</p>
-              <div id="state-pill" class="state-pill" data-state="MENU">MENU</div>
+              <div id="state-pill" class="state-pill" data-state="MENU">—</div>
               <p id="accepting-line" class="muted-line">in F? no</p>
+              <p id="impl-state-line" class="muted-line">impl: MENU</p>
 
               <p class="context-kicker spaced">DRIVER</p>
               <p id="driver-line">no game in progress</p>
               <p id="phase-note" class="phase-note"></p>
 
-              <p class="context-kicker spaced" id="trace-caption">TRANSITIONS</p>
+              <p class="context-kicker spaced">δ TABLE</p>
+              <div class="delta-scroll" aria-label="Course transition table">
+                <table class="delta-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">δ</th>
+                      <th scope="col">m</th>
+                      <th scope="col">i</th>
+                      <th scope="col">w</th>
+                      <th scope="col">t</th>
+                    </tr>
+                  </thead>
+                  <tbody id="delta-body"></tbody>
+                </table>
+              </div>
+
+              <p class="context-kicker spaced" id="trace-caption">δ TRACE</p>
               <ol id="trace-list" class="trace-list"></ol>
             </section>
           </aside>

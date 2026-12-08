@@ -1,6 +1,13 @@
 import { Difficulty, chooseMove } from "./ai.js";
 import { COLS, PLAYER2, ROWS, canDrop, cloneBoard } from "./board.js";
-import { State, formatStep } from "./fsm.js";
+import {
+  COURSE_DELTA_TABLE,
+  COURSE_F,
+  formatCourseStep,
+  toCourseState,
+  toCourseStep,
+} from "./course_dfa.js";
+import { State } from "./fsm.js";
 import {
   accepting,
   backToMenu,
@@ -46,12 +53,34 @@ const els = {
   contextPanel: document.getElementById("context-panel"),
   statePill: document.getElementById("state-pill"),
   acceptingLine: document.getElementById("accepting-line"),
+  implStateLine: document.getElementById("impl-state-line"),
   driverLine: document.getElementById("driver-line"),
   phaseNote: document.getElementById("phase-note"),
+  deltaBody: document.getElementById("delta-body"),
   traceCaption: document.getElementById("trace-caption"),
   traceList: document.getElementById("trace-list"),
   footNote: document.getElementById("foot-note"),
 };
+
+function fillDeltaTable() {
+  if (!els.deltaBody || els.deltaBody.childElementCount) return;
+  const order = ["P1", "P2", "P1Wins", "P2Wins", "Draw", "Dead"];
+  for (const row of order) {
+    const tr = document.createElement("tr");
+    const cells = [row, "m", "i", "w", "t"].map((key, index) => {
+      const td = document.createElement(index === 0 ? "th" : "td");
+      if (index === 0) {
+        td.scope = "row";
+        td.textContent = COURSE_F.includes(row) ? `F:${row}` : row === "P1" ? `→${row}` : row;
+      } else {
+        td.textContent = COURSE_DELTA_TABLE[row][key];
+      }
+      return td;
+    });
+    for (const cell of cells) tr.appendChild(cell);
+    els.deltaBody.appendChild(tr);
+  }
+}
 
 function clearTimers() {
   for (const id of timers) clearTimeout(id);
@@ -149,33 +178,38 @@ function renderBoard({ animCol = null, animRow = null, animPlayer = null } = {})
 }
 
 function renderContext() {
+  fillDeltaTable();
   const state = getState(match);
-  els.statePill.textContent = state;
+  const course = toCourseState(state, match.versusAi);
+  els.statePill.textContent = course;
   els.statePill.dataset.state = state;
-  els.acceptingLine.textContent = `in F? ${accepting(match) ? "yes" : "no"}`;
+  const inF = COURSE_F.includes(course);
+  els.acceptingLine.textContent = `in F? ${inF || accepting(match) ? "yes" : "no"}`;
+  els.implStateLine.textContent = `impl: ${state}`;
   els.driverLine.textContent = modeLabel(match);
 
   let note = "";
-  if (phase === "falling") note = "Falling. MOVE_VALID fires when the piece lands.";
-  else if (phase === "checking") note = "Holding CHECK_RESULT.";
+  if (phase === "falling") note = "Valid drop in progress → course symbol m / w / t after land.";
+  else if (phase === "checking") note = "Resolving board → emit m, w, or t.";
   else if (match.note) note = match.note;
   els.phaseNote.textContent = note;
 
   const history = getAcceptedHistory(match);
-  const shown = history.slice(-8);
+  const courseTrace = history.map(toCourseStep).filter(Boolean);
+  const shown = courseTrace.slice(-8);
   els.traceCaption.textContent =
-    history.length > 8
-      ? `LAST 8 TRANSITIONS · ${history.length} total`
-      : "TRANSITIONS";
+    courseTrace.length > 8
+      ? `δ TRACE (course Σ) · ${courseTrace.length} total`
+      : "δ TRACE (course Σ)";
   els.traceList.innerHTML = "";
   if (!shown.length) {
     const empty = document.createElement("li");
-    empty.textContent = "None yet. Start a game.";
+    empty.textContent = state === State.MENU ? "Start a game (q0 = P1)." : "No course-level steps yet.";
     els.traceList.appendChild(empty);
   } else {
     for (const step of shown) {
       const li = document.createElement("li");
-      li.textContent = formatStep(step);
+      li.textContent = formatCourseStep(step);
       els.traceList.appendChild(li);
     }
   }
