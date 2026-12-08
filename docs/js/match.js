@@ -62,9 +62,14 @@ function resetPosition(match) {
   match.note = "";
 }
 
+function resetTransitions(match) {
+  match.fsm.history = [];
+}
+
 export function startPvp(match) {
   if (getState(match) !== State.MENU) throw new Error("START_GAME only from MENU");
   resetPosition(match);
+  resetTransitions(match);
   match.versusAi = false;
   match.difficulty = null;
   transition(match.fsm, Event.START_GAME);
@@ -73,6 +78,7 @@ export function startPvp(match) {
 export function startAi(match, difficulty) {
   if (getState(match) !== State.MENU) throw new Error("START_AI_GAME only from MENU");
   resetPosition(match);
+  resetTransitions(match);
   match.versusAi = true;
   match.difficulty = difficulty ?? Difficulty.HARD;
   transition(match.fsm, Event.START_AI_GAME);
@@ -90,7 +96,7 @@ export function requestDrop(match, col) {
   const row = landingRow(match.board, col);
   if (row === null) {
     transition(match.fsm, Event.MOVE_INVALID);
-    match.note = col >= 0 && col < 7 ? "That column is full" : "Illegal column";
+    match.note = "Invalid";
     return null;
   }
   match.note = "";
@@ -105,7 +111,7 @@ export function beginAiDrop(match, col) {
   const row = landingRow(match.board, col);
   if (row === null) {
     transition(match.fsm, Event.MOVE_INVALID);
-    match.note = "Computer chose a full column";
+    match.note = "Invalid";
     return null;
   }
   match.note = "";
@@ -127,7 +133,7 @@ export function land(match) {
     match.pendingPlayer = null;
     match.pendingOutcome = null;
     transition(match.fsm, Event.MOVE_INVALID);
-    match.note = "That column is full";
+    match.note = "Invalid";
     return;
   }
   match.winningCells = outcome === Outcome.WIN ? winningCells(match.board) : null;
@@ -156,12 +162,14 @@ export function leaveCheck(match) {
 export function restart(match) {
   if (getState(match) === State.MENU) return;
   resetPosition(match);
+  resetTransitions(match);
   transition(match.fsm, Event.RESTART);
 }
 
 export function backToMenu(match) {
   if (getState(match) === State.MENU) return;
   resetPosition(match);
+  resetTransitions(match);
   match.versusAi = false;
   match.difficulty = null;
   transition(match.fsm, Event.QUIT);

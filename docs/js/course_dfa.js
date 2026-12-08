@@ -70,7 +70,6 @@ export function toCourseStep(step) {
         source: from,
         symbol: "i",
         target: "Dead",
-        note: "course δ; playable build stays on the turn instead",
       };
     }
   }

@@ -417,6 +417,14 @@ kbd {
   color: var(--p2);
 }
 
+.col-btn.is-full:enabled:hover {
+  background: #5a3a34;
+}
+
+.col-btn.is-full .col-num {
+  color: #c9b8b4;
+}
+
 .col-num {
   display: grid;
   height: 1.75rem;
@@ -550,7 +558,6 @@ kbd {
 
 .context .mono-line,
 .context .muted-line,
-.context #driver-line,
 .context .sigma-key {
   margin: 0.25rem 0 0;
   font-size: 0.82rem;
@@ -559,36 +566,6 @@ kbd {
 .context .sigma-key {
   color: var(--muted);
   font-size: 0.75rem;
-}
-
-.delta-scroll {
-  margin-top: 0.5rem;
-  overflow-x: auto;
-}
-
-.delta-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.68rem;
-}
-
-.delta-table th,
-.delta-table td {
-  border: 1px solid var(--ink);
-  padding: 0.28rem 0.35rem;
-  text-align: center;
-}
-
-.delta-table thead th {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-.delta-table tbody th {
-  text-align: left;
-  background: var(--soft);
-  white-space: nowrap;
 }
 
 .context .mono-line,
